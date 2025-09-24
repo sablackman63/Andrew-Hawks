@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUSION - Federal Portfolio Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #003366;
+            --primary-hover: #002244;
+            --accent: #004B8D;
+            --accent-hover: #003A6B;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --border: #e5e7eb;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 70px;
+            --header-height: 64px;
+            --transition-fast: 150ms;
+            --transition-medium: 300ms;
+            --transition-slow: 500ms;
+            
+            /* APPTIO Colors */
+            --software: #2563eb;
+            --other: #dc2626;
+            --internal: #22c55e;
+            --hardware: #fbbf24;
+            --facilities: #8b5cf6;
+            --external: #92400e;
+        }
+
+        /* Dark Mode Variables */
+        [data-theme="dark"] {
+            --primary: #0066CC;
+            --primary-hover: #0052A3;
+            --accent: #4A90E2;
+            --accent-hover: #357ABD;
+            --dark: #f9fafb;
+            --light: #1a1a1a;
+            --border: #374151;
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--light);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: background-color var(--transition-medium), color var(--transition-medium);
+        }
+
+        /* Accessibility Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 0 0 8px 0;
+            z-index: 10000;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Login Styles */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background: linear-gradient(135deg, #003366 0%, #004B8D 100%);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            display: flex;
+            min-height: 600px;
+            animation: fadeInScale var(--transition-slow) ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .login-form {
+            flex: 1;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-form-content {
+            max-width: 384px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .login-header {
+            margin-bottom: 2rem;
+        }
+
+        .login-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .login-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .login-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 1.25rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 0.75rem 0.75rem 3rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all var(--transition-fast);
+            background: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+        }
+
+        .login-button {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .login-button:hover {
+            background: linear-gradient(135deg, var(--primary-hover) 0%, var(--accent-hover) 100%);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .demo-credentials {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: #EBF5FF;
+            border: 1px solid #BFD7EA;
+            border-radius: 8px;
+        }
+
+        .demo-title {
+            font-size: 0.875rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-text {
+            font-size: 0.875rem;
+            color: var(--accent);
+        }
+
+        .demo-code {
+            background: #D4E6F1;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        .login-illustration {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            padding: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        /* Main App Layout */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--primary);
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            transition: width var(--transition-medium) ease;
+            z-index: 100;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .sidebar.collapsed {
+            width: var(--sidebar-collapsed-width);
+        }
+
+        .sidebar-header {
+            padding: 1.25rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: var(--header-height);
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .sidebar-logo-icon {
+            width: 36px;
+            height: 36px;
+            background: white;
+            color: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-logo-text {
+            font-size: 1.25rem;
+            font-weight: bold;
+            transition: opacity var(--transition-fast);
+        }
+
+        .sidebar.collapsed .sidebar-logo-text {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .sidebar-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .sidebar-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar-nav {
+            padding: 1rem 0;
+        }
+
+        .sidebar-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.25rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .sidebar-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .sidebar-item.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border-left: 3px solid white;
+        }
+
+        .sidebar-item-icon {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-item-text {
+            font-size: 0.9375rem;
+            white-space: nowrap;
+            transition: opacity var(--transition-fast);
+        }
+
+        .sidebar.collapsed .sidebar-item-text {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Tooltip for collapsed sidebar */
+        .sidebar.collapsed .sidebar-item:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            left: calc(100% + 0.5rem);
+            background: var(--dark);
+            color: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            white-space: nowrap;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            transition: margin-left var(--transition-medium) ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar.collapsed + .main-content {
+            margin-left: var(--sidebar-collapsed-width);
+        }
+
+        /* Header */
+        .app-header {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-content {
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: var(--header-height);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 0.75rem 2rem;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .breadcrumb-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .breadcrumb-item a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .breadcrumb-item a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .breadcrumb-separator {
+            color: var(--text-secondary);
+        }
+
+        .breadcrumb-current {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Page Content */
+        .page-content {
+            padding: 2rem;
+            flex: 1;
+            animation: fadeIn var(--transition-medium) ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cards with rounded corners and subtle shadows */
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            transition: all var(--transition-fast);
+        }
+
+        [data-theme="dark"] .card {
+            background: #2a2a2a;
+            border-color: #404040;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        /* APPTIO Style Metrics */
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-box {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        [data-theme="dark"] .metric-box {
+            background: #2a2a2a;
+            border-color: #404040;
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .metric-subtext {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        /* Stacked Bar Chart */
+        .tower-chart-container {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+        }
+
+        [data-theme="dark"] .tower-chart-container {
+            background: #2a2a2a;
+            border-color: #404040;
+        }
+
+        .tower-chart-header {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .tower-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .tower-label {
+            width: 140px;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            text-align: right;
+            padding-right: 1rem;
+        }
+
+        .tower-bar {
+            flex: 1;
+            height: 24px;
+            display: flex;
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .bar-segment {
+            height: 100%;
+            position: relative;
+            transition: all var(--transition-fast);
+        }
+
+        .bar-segment:hover {
+            opacity: 0.8;
+        }
+
+        .bar-segment-software { background: var(--software); }
+        .bar-segment-other { background: var(--other); }
+        .bar-segment-internal { background: var(--internal); }
+        .bar-segment-hardware { background: var(--hardware); }
+        .bar-segment-facilities { background: var(--facilities); }
+        .bar-segment-external { background: var(--external); }
+
+        /* YTD Table */
+        .ytd-table-container {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        [data-theme="dark"] .ytd-table-container {
+            background: #2a2a2a;
+            border-color: #404040;
+        }
+
+        .table-tabs {
+            display: flex;
+            background: #f3f4f6;
+            border-bottom: 1px solid var(--border);
+        }
+
+        [data-theme="dark"] .table-tabs {
+            background: #1a1a1a;
+        }
+
+        .table-tab {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+        }
+
+        .table-tab.active {
+            background: white;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        [data-theme="dark"] .table-tab.active {
+            background: #2a2a2a;
+        }
+
+        .ytd-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .ytd-table th {
+            background: #f9fafb;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        [data-theme="dark"] .ytd-table th {
+            background: #1a1a1a;
+        }
+
+        .ytd-table td {
+            padding: 0.625rem 1rem;
+            font-size: 0.875rem;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        [data-theme="dark"] .ytd-table td {
+            border-bottom-color: #374151;
+        }
+
+        .ytd-table tr:hover {
+            background: #f9fafb;
+        }
+
+        [data-theme="dark"] .ytd-table tr:hover {
+            background: #1a1a1a;
+        }
+
+        .variance-positive {
+            color: var(--success);
+        }
+
+        .variance-negative {
+            color: var(--danger);
+        }
+
+        .trend-arrow {
+            display: inline-block;
+            margin-left: 0.25rem;
+        }
+
+        /* Legend */
+        .chart-legend {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 2px;
+        }
+
+        /* Modal with blurred background */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-medium);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 16px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            transform: scale(0.9);
+            transition: transform var(--transition-medium);
+        }
+
+        [data-theme="dark"] .modal {
+            background: #2a2a2a;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: var(--border);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: background var(--transition-fast);
+        }
+
+        .theme-toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            transition: transform var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        [data-theme="dark"] .theme-toggle {
+            background: var(--accent);
+        }
+
+        [data-theme="dark"] .theme-toggle-slider {
+            transform: translateX(30px);
+        }
+
+        /* Responsive Grid */
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+        /* Status badges */
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-green {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        [data-theme="dark"] .status-green {
+            background: #064e3b;
+            color: #6ee7b7;
+        }
+
+        /* Button styles */
+        .button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .button:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .button-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .button-primary:hover:not(:disabled) {
+            background: var(--primary-hover);
+        }
+
+        .button-secondary {
+            background: var(--light);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        /* Loading spinner */
+        .spinner {
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Mobile menu toggle (hidden on desktop) */
+        .mobile-menu-toggle {
+            display: none;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .metrics-row { grid-template-columns: repeat(2, 1fr); }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0 !important;
+            }
+            
+            .metrics-row,
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            .mobile-menu-toggle {
+                display: block !important;
+            }
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Focus styles */
+        *:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container" role="main" aria-label="Login page">
+        <div class="login-card">
+            <div class="login-form">
+                <div class="login-form-content">
+                    <div class="login-header">
+                        <div class="login-logo">
+                            <div class="logo-icon">🚀</div>
+                            <h1 class="login-title">FUSION</h1>
+                        </div>
+                        <p class="login-subtitle">Federal Portfolio Platform</p>
+                    </div>
+
+                    <form onsubmit="handleLogin(event)" aria-label="Login form">
+                        <div class="input-group">
+                            <span class="input-icon" aria-hidden="true">👤</span>
+                            <input 
+                                type="text" 
+                                id="username" 
+                                class="form-input" 
+                                placeholder="Enter username or email"
+                                aria-label="Username or email"
+                                required>
+                        </div>
+
+                        <div class="input-group">
+                            <span class="input-icon" aria-hidden="true">🔒</span>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                class="form-input" 
+                                placeholder="Password"
+                                aria-label="Password"
+                                required>
+                        </div>
+
+                        <button type="submit" class="login-button">Login</button>
+                    </form>
+
+                    <div class="demo-credentials" role="note">
+                        <p class="demo-title">Demo Mode Credentials:</p>
+                        <p class="demo-text">Username: <code class="demo-code">ADMIN123</code></p>
+                        <p class="demo-text">Password: <code class="demo-code">12345&</code></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-illustration" aria-hidden="true">
+                <div class="illustration-content">
+                    <h2 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem;">Federal IT Portfolio Management</h2>
+                    <p style="color: rgba(255, 255, 255, 0.9); font-size: 1.125rem;">TBM 4.0 Aligned • AI-Powered Insights • Real-time Integration</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="hidden">
+        <div class="app-container">
+            <!-- Collapsible Sidebar -->
+            <nav class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+                <div class="sidebar-header">
+                    <div class="sidebar-logo">
+                        <div class="sidebar-logo-icon">🚀</div>
+                        <span class="sidebar-logo-text">FUSION</span>
+                    </div>
+                    <button 
+                        class="sidebar-toggle" 
+                        onclick="toggleSidebar()"
+                        aria-label="Toggle sidebar"
+                        aria-expanded="true">
+                        <span id="sidebarToggleIcon">◀</span>
+                    </button>
+                </div>
+
+                <div class="sidebar-nav">
+                    <a class="sidebar-item active" data-tab="overview" data-tooltip="Overview" onclick="switchTab('overview')">
+                        <span class="sidebar-item-icon">📊</span>
+                        <span class="sidebar-item-text">Overview</span>
+                    </a>
+                    <a class="sidebar-item" data-tab="projects" data-tooltip="Projects" onclick="switchTab('projects')">
+                        <span class="sidebar-item-icon">📁</span>
+                        <span class="sidebar-item-text">Projects</span>
+                    </a>
+                    <a class="sidebar-item" data-tab="investments" data-tooltip="Investments" onclick="switchTab('investments')">
+                        <span class="sidebar-item-icon">💹</span>
+                        <span class="sidebar-item-text">Investments</span>
+                    </a>
+                    <a class="sidebar-item" data-tab="costpools" data-tooltip="Cost Pools" onclick="switchTab('costpools')">
+                        <span class="sidebar-item-icon">💰</span>
+                        <span class="sidebar-item-text">Cost Pools</span>
+                    </a>
+                    <a class="sidebar-item" data-tab="towers" data-tooltip="IT Towers" onclick="switchTab('towers')">
+                        <span class="sidebar-item-icon">🏗️</span>
+                        <span class="sidebar-item-text">IT Towers</span>
+                    </a>
+                    <a class="sidebar-item" data-tab="solutions" data-tooltip="Solutions" onclick="switchTab('solutions')">
+                        <span class="sidebar-item-icon">🔧</span>
+                        <span class="sidebar-item-text">Solutions</span>
+                    </a>
+                    <a class="sidebar-item" data-tab="capabilities" data-tooltip="Business Capabilities" onclick="switchTab('capabilities')">
+                        <span class="sidebar-item-icon">🎯</span>
+                        <span class="sidebar-item-text">Business Capabilities</span>
+                    </a>
+                    <a class="sidebar-item" data-tab="budget" data-tooltip="Budget (TBM 4.0)" onclick="switchTab('budget')">
+                        <span class="sidebar-item-icon">💵</span>
+                        <span class="sidebar-item-text">Budget (TBM 4.0)</span>
+                    </a>
+                    <a class="sidebar-item" data-tab="dashboards" data-tooltip="Dashboards" onclick="switchTab('dashboards')">
+                        <span class="sidebar-item-icon">📈</span>
+                        <span class="sidebar-item-text">Dashboards</span>
+                    </a>
+                    <a class="sidebar-item" data-tab="risks" data-tooltip="Risks" onclick="switchTab('risks')">
+                        <span class="sidebar-item-icon">⚠️</span>
+                        <span class="sidebar-item-text">Risks</span>
+                    </a>
+                    <a class="sidebar-item" data-tab="performance" data-tooltip="Performance" onclick="switchTab('performance')">
+                        <span class="sidebar-item-icon">⚡</span>
+                        <span class="sidebar-item-text">Performance</span>
+                    </a>
+                    <a class="sidebar-item" data-tab="integrations" data-tooltip="Integrations" onclick="switchTab('integrations')">
+                        <span class="sidebar-item-icon">🔗</span>
+                        <span class="sidebar-item-text">Integrations</span>
+                    </a>
+                    <a class="sidebar-item" data-tab="reports" data-tooltip="Reports" onclick="switchTab('reports')">
+                        <span class="sidebar-item-icon">📄</span>
+                        <span class="sidebar-item-text">Reports</span>
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <!-- Header -->
+                <header class="app-header" role="banner">
+                    <div class="header-content">
+                        <button 
+                            class="mobile-menu-toggle" 
+                            onclick="toggleMobileSidebar()"
+                            aria-label="Toggle mobile menu">
+                            ☰
+                        </button>
+
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <span style="font-weight: 600; color: var(--primary);">Project: Cost Transparency</span>
+                            <span style="color: var(--text-secondary);">|</span>
+                            <span style="color: var(--text-secondary);">FY2025</span>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <span class="status-badge status-green">ADMIN</span>
+                            <span id="demoMode" class="status-badge status-yellow hidden">DEMO MODE</span>
+                            
+                            <!-- Theme Toggle -->
+                            <div class="theme-toggle" onclick="toggleTheme()" role="switch" aria-label="Dark mode toggle" aria-checked="false">
+                                <div class="theme-toggle-slider">
+                                    <span id="themeIcon">☀️</span>
+                                </div>
+                            </div>
+
+                            <button class="button button-secondary" onclick="openSettings()">
+                                ⚙️ Settings
+                            </button>
+                            <button class="button button-primary" onclick="handleLogout()">
+                                Logout
+                            </button>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Breadcrumb Navigation -->
+                <nav class="breadcrumb" role="navigation" aria-label="Breadcrumb">
+                    <div class="breadcrumb-item">
+                        <a href="#" onclick="switchTab('overview')">Home</a>
+                    </div>
+                    <span class="breadcrumb-separator">/</span>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current" id="currentPageBreadcrumb">Overview</span>
+                    </div>
+                </nav>
+
+                <!-- Page Content -->
+                <div class="page-content" id="main-content" role="main">
+                    <div id="tabContent">
+                        <!-- Dynamic content loaded here -->
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Modal Overlay -->
+        <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)" role="dialog" aria-modal="true" aria-hidden="true">
+            <div class="modal" onclick="event.stopPropagation()">
+                <div id="modalContent" style="padding: 2rem;">
+                    <!-- Modal content loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State management
+        let isLoggedIn = false;
+        let isDemoMode = false;
+        let currentTab = 'overview';
+        let theme = localStorage.getItem('theme') || 'light';
+        let sidebarCollapsed = localStorage.getItem('sidebarCollapsed') === 'true';
+        
+        // Initialize theme
+        document.documentElement.setAttribute('data-theme', theme);
+        
+        // Initialize sidebar state
+        if (sidebarCollapsed) {
+            document.getElementById('sidebar')?.classList.add('collapsed');
+        }
+
+        // Tower data
+        const towerData = [
+            { name: 'Compute', software: 15, other: 8, internal: 12, hardware: 3, facilities: 10, external: 2, total: 50 },
+            { name: 'Storage', software: 2, other: 1, internal: 8, hardware: 20, facilities: 6, external: 3, total: 40 },
+            { name: 'Data Network', software: 5, other: 2, internal: 10, hardware: 8, facilities: 5, external: 5, total: 35 },
+            { name: 'Data Center', software: 3, other: 4, internal: 2, hardware: 3, facilities: 15, external: 3, total: 30 },
+            { name: 'User Service', software: 8, other: 2, internal: 5, hardware: 3, facilities: 2, external: 2, total: 22 },
+            { name: 'Voice Network', software: 4, other: 2, internal: 1, hardware: 2, facilities: 3, external: 8, total: 20, overhead: 395712 },
+            { name: 'Security & Compliance', software: 3, other: 1, internal: 3, hardware: 2, facilities: 1, external: 1, total: 11 },
+            { name: 'IT Management', software: 2, other: 1, internal: 2, hardware: 1, facilities: 1, external: 1, total: 8 },
+            { name: 'Database', software: 3, other: 0, internal: 1, hardware: 1, facilities: 1, external: 0, total: 6 },
+            { name: 'Delivery Services', software: 1, other: 0, internal: 1, hardware: 0, facilities: 1, external: 0, total: 3 },
+            { name: 'Application', software: 0, other: 0, internal: 1, hardware: 1, facilities: 0, external: 0, total: 2 },
+            { name: 'IT Operations', software: 0, other: 0, internal: 0, hardware: 0, facilities: 1, external: 0, total: 1 }
+        ];
+
+        const ytdData = [
+            { tower: 'Application', cost: 563551, budget: 19129608, variance: 18566057, trend: 'down' },
+            { tower: 'Compute', cost: 21370134, budget: 22964175, variance: 1594041, trend: 'down' },
+            { tower: 'Data Center', cost: 7130923, budget: 5973224, variance: -1157699, trend: 'down' },
+            { tower: 'Data Network', cost: 18400894, budget: 19471560, variance: 1070666, trend: 'down' },
+            { tower: 'Database', cost: 1693438, budget: 1547304, variance: -146134, trend: 'down' },
+            { tower: 'Delivery Services', cost: 699116, budget: 921408, variance: 222292, trend: 'down' },
+            { tower: 'IT Management', cost: 1454251, budget: 1872051, variance: 417800, trend: 'down' },
+            { tower: 'IT Operations', cost: 266573, budget: 333353, variance: 66780, trend: 'down' },
+            { tower: 'Security & Compliance', cost: 1883546, budget: 2131087, variance: 247541, trend: 'down' },
+            { tower: 'Storage', cost: 26368678, budget: 27996444, variance: 1627766, trend: 'down' },
+            { tower: 'User Service', cost: 9692407, budget: 10597716, variance: 905309, trend: 'down' },
+            { tower: 'Voice Network', cost: 3788912, budget: 4099670, variance: 310758, trend: 'down' }
+        ];
+
+        // Login handler
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === 'ADMIN123' && password === '12345&') {
+                isLoggedIn = true;
+                isDemoMode = true;
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                document.getElementById('demoMode').classList.remove('hidden');
+                renderTabContent();
+                showNotification('Login successful! Welcome to FUSION Demo Mode', 'success');
+            } else {
+                showNotification('Invalid credentials. Please use the demo credentials provided.', 'error');
+            }
+        }
+
+        // Logout handler
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                isLoggedIn = false;
+                isDemoMode = false;
+                document.getElementById('loginScreen').classList.remove('hidden');
+                document.getElementById('mainApp').classList.add('hidden');
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+                currentTab = 'overview';
+            }
+        }
+
+        // Theme toggle
+        function toggleTheme() {
+            theme = theme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            document.getElementById('themeIcon').textContent = theme === 'light' ? '☀️' : '🌙';
+            const toggle = document.querySelector('.theme-toggle');
+            toggle.setAttribute('aria-checked', theme === 'dark');
+        }
+
+        // Sidebar toggle
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebarCollapsed = !sidebarCollapsed;
+            sidebar.classList.toggle('collapsed');
+            localStorage.setItem('sidebarCollapsed', sidebarCollapsed);
+            document.getElementById('sidebarToggleIcon').textContent = sidebarCollapsed ? '▶' : '◀';
+            sidebar.querySelector('.sidebar-toggle').setAttribute('aria-expanded', !sidebarCollapsed);
+        }
+
+        // Mobile sidebar toggle
+        function toggleMobileSidebar() {
+            document.getElementById('sidebar').classList.toggle('mobile-open');
+        }
+
+        // Tab switching with breadcrumb update
+        function switchTab(tabId) {
+            currentTab = tabId;
+            
+            // Update sidebar active state
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`[data-tab="${tabId}"]`)?.classList.add('active');
+            
+            // Update breadcrumb
+            const breadcrumbNames = {
+                'overview': 'Overview',
+                'projects': 'Projects',
+                'investments': 'Investments',
+                'costpools': 'Cost Pools',
+                'towers': 'IT Towers',
+                'solutions': 'Solutions',
+                'capabilities': 'Business Capabilities',
+                'budget': 'Budget (TBM 4.0)',
+                'dashboards': 'Dashboards',
+                'risks': 'Risk Management',
+                'performance': 'Performance',
+                'integrations': 'Integrations',
+                'reports': 'Reports'
+            };
+            
+            document.getElementById('currentPageBreadcrumb').textContent = breadcrumbNames[tabId] || 'Overview';
+            
+            // Render content
+            renderTabContent();
+        }
+
+        // Tab content renderer
+        function renderTabContent() {
+            const content = document.getElementById('tabContent');
+            
+            // Add loading animation
+            content.style.opacity = '0';
+            setTimeout(() => {
+                content.style.opacity = '1';
+                content.style.transition = `opacity 300ms`;
+            }, 10);
+            
+            switch(currentTab) {
+                case 'overview':
+                    content.innerHTML = `
+                        <div class="section">
+                            <!-- Top Metrics Row -->
+                            <div class="metrics-row">
+                                <div class="metric-box">
+                                    <div class="metric-label">Cost YTD</div>
+                                    <div class="metric-value">$93.31M</div>
+                                    <div class="metric-subtext">Budget YTD: $117.04M</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-label">Budget Remaining</div>
+                                    <div class="metric-value">$136.16M</div>
+                                    <div class="metric-subtext">Annual Budget: $229.47M</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-label">Total Labor Cost</div>
+                                    <div class="metric-value">$9.2M</div>
+                                    <div class="metric-subtext">Total Labor Budget: $7.9M</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-label">Labor Headcount</div>
+                                    <div class="metric-value">814</div>
+                                    <div class="metric-subtext">Headcount Plan: 753</div>
+                                </div>
+                            </div>
+
+                            <!-- Tower Cost Pool Chart -->
+                            <div class="tower-chart-container">
+                                <h3 class="tower-chart-header">IT Towers by Cost Pool — FY2025</h3>
+                                ${towerData.map(tower => `
+                                    <div class="tower-row">
+                                        <div class="tower-label">${tower.name}</div>
+                                        <div class="tower-bar">
+                                            ${tower.software > 0 ? `<div class="bar-segment bar-segment-software" style="width: ${(tower.software/tower.total)*100}%;" title="Software: $${tower.software}M"></div>` : ''}
+                                            ${tower.other > 0 ? `<div class="bar-segment bar-segment-other" style="width: ${(tower.other/tower.total)*100}%;" title="Other: $${tower.other}M"></div>` : ''}
+                                            ${tower.internal > 0 ? `<div class="bar-segment bar-segment-internal" style="width: ${(tower.internal/tower.total)*100}%;" title="Internal Personnel: $${tower.internal}M"></div>` : ''}
+                                            ${tower.hardware > 0 ? `<div class="bar-segment bar-segment-hardware" style="width: ${(tower.hardware/tower.total)*100}%;" title="Hardware: $${tower.hardware}M"></div>` : ''}
+                                            ${tower.facilities > 0 ? `<div class="bar-segment bar-segment-facilities" style="width: ${(tower.facilities/tower.total)*100}%;" title="Facilities & Overhead: $${tower.facilities}M"></div>` : ''}
+                                            ${tower.external > 0 ? `<div class="bar-segment bar-segment-external" style="width: ${(tower.external/tower.total)*100}%;" title="External Personnel: $${tower.external}M"></div>` : ''}
+                                        </div>
+                                    </div>
+                                `).join('')}
+                                ${towerData.find(t => t.overhead) ? `
+                                    <div style="margin-top: 1rem; padding: 0.75rem; background: #fef3c7; border-radius: 6px; font-size: 0.875rem;">
+                                        <strong>Voice Network Facilities & Overhead:</strong> $${(395712).toLocaleString()} (43.5%)
+                                    </div>
+                                ` : ''}
+                                <div class="chart-legend">
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: var(--software);"></div>
+                                        <span>Software</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: var(--other);"></div>
+                                        <span>Other</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: var(--internal);"></div>
+                                        <span>Internal Personnel</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: var(--hardware);"></div>
+                                        <span>Hardware</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: var(--facilities);"></div>
+                                        <span>Facilities & Overhead</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: var(--external);"></div>
+                                        <span>External Personnel</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- YTD Table -->
+                            <div class="ytd-table-container">
+                                <div class="table-tabs">
+                                    <button class="table-tab active">Year To Date</button>
+                                    <button class="table-tab">Current Month</button>
+                                    <button class="table-tab">Current Quarter</button>
+                                </div>
+                                <table class="ytd-table">
+                                    <thead>
+                                        <tr>
+                                            <th>IT Tower Name</th>
+                                            <th>Cost</th>
+                                            <th>Period over Period Trend</th>
+                                            <th>Budget</th>
+                                            <th>Budget Variance $/(U)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${ytdData.map(item => `
+                                            <tr>
+                                                <td style="font-weight: 500;">${item.tower}</td>
+                                                <td>$${item.cost.toLocaleString()}</td>
+                                                <td>
+                                                    <span class="trend-arrow" style="color: var(--success);">▼</span>
+                                                </td>
+                                                <td>$${item.budget.toLocaleString()}</td>
+                                                <td class="${item.variance > 0 ? 'variance-positive' : 'variance-negative'}">
+                                                    ${item.variance > 0 ? '$' + item.variance.toLocaleString() : '($' + Math.abs(item.variance).toLocaleString() + ')'}
+                                                </td>
+                                            </tr>
+                                        `).join('')}
+                                        <tr style="font-weight: 600; background: #f9fafb;">
+                                            <td>Total</td>
+                                            <td>$116,053,652</td>
+                                            <td></td>
+                                            <td>$119,071,352</td>
+                                            <td class="variance-positive">$3,017,699</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'projects':
+                    content.innerHTML = `
+                        <div class="section">
+                            <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem;">Project Portfolio Management</h2>
+                            
+                            <div class="grid grid-4" style="margin-bottom: 2rem;">
+                                <div class="card">
+                                    <div class="metric-value">134</div>
+                                    <div class="metric-label">Active Projects</div>
+                                </div>
+                                <div class="card">
+                                    <div class="metric-value">$142M</div>
+                                    <div class="metric-label">Total Value</div>
+                                </div>
+                                <div class="card">
+                                    <div class="metric-value">87%</div>
+                                    <div class="metric-label">On Track</div>
+                                </div>
+                                <div class="card">
+                                    <div class="metric-value">12</div>
+                                    <div class="metric-label">At Risk</div>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h3 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 1rem;">Project Status</h3>
+                                <p style="color: var(--text-secondary);">Detailed project information will be displayed here.</p>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'investments':
+                    content.innerHTML = `
+                        <div class="section">
+                            <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem;">Investment Portfolio</h2>
+                            
+                            <div class="grid grid-3" style="margin-bottom: 2rem;">
+                                <div class="card">
+                                    <div class="metric-value">$229.5M</div>
+                                    <div class="metric-label">Total IT Investment</div>
+                                </div>
+                                <div class="card">
+                                    <div class="metric-value">12.3%</div>
+                                    <div class="metric-label">ROI YTD</div>
+                                </div>
+                                <div class="card">
+                                    <div class="metric-value">42</div>
+                                    <div class="metric-label">Active Investments</div>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h3 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 1rem;">Investment Categories</h3>
+                                <div class="grid grid-2" style="margin-top: 1.5rem;">
+                                    <div>
+                                        <h4 style="font-weight: 500; margin-bottom: 1rem;">Strategic Initiatives</h4>
+                                        <div style="font-size: 1.75rem; font-weight: bold; color: var(--primary);">$89.2M</div>
+                                    </div>
+                                    <div>
+                                        <h4 style="font-weight: 500; margin-bottom: 1rem;">Operational Excellence</h4>
+                                        <div style="font-size: 1.75rem; font-weight: bold; color: var(--accent);">$140.3M</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'solutions':
+                    content.innerHTML = `
+                        <div class="section">
+                            <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem;">IT Solutions</h2>
+                            
+                            <div class="grid grid-3" style="margin-bottom: 2rem;">
+                                <div class="card">
+                                    <h3 style="font-weight: 600; margin-bottom: 1rem;">Business Solutions</h3>
+                                    <div class="metric-value" style="color: var(--primary);">$45.2M</div>
+                                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">CRM, ERP, Analytics</p>
+                                </div>
+                                <div class="card">
+                                    <h3 style="font-weight: 600; margin-bottom: 1rem;">Technical Solutions</h3>
+                                    <div class="metric-value" style="color: var(--accent);">$38.7M</div>
+                                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Infrastructure, Security, Cloud</p>
+                                </div>
+                                <div class="card">
+                                    <h3 style="font-weight: 600; margin-bottom: 1rem;">Strategic Solutions</h3>
+                                    <div class="metric-value" style="color: var(--success);">$29.1M</div>
+                                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">AI/ML, Automation, Innovation</p>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h3 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 1rem;">Solution Performance</h3>
+                                <p style="color: var(--text-secondary);">Detailed solution metrics and KPIs will be displayed here.</p>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'capabilities':
+                    content.innerHTML = `
+                        <div class="section">
+                            <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem;">Business Capabilities</h2>
+                            
+                            <div class="grid grid-4" style="margin-bottom: 2rem;">
+                                <div class="card">
+                                    <h4 style="font-weight: 500; margin-bottom: 0.75rem;">Customer Management</h4>
+                                    <div style="font-size: 1.5rem; font-weight: bold;">$18.4M</div>
+                                </div>
+                                <div class="card">
+                                    <h4 style="font-weight: 500; margin-bottom: 0.75rem;">Data & Analytics</h4>
+                                    <div style="font-size: 1.5rem; font-weight: bold;">$22.1M</div>
+                                </div>
+                                <div class="card">
+                                    <h4 style="font-weight: 500; margin-bottom: 0.75rem;">Operations Support</h4>
+                                    <div style="font-size: 1.5rem; font-weight: bold;">$31.7M</div>
+                                </div>
+                                <div class="card">
+                                    <h4 style="font-weight: 500; margin-bottom: 0.75rem;">Strategic Planning</h4>
+                                    <div style="font-size: 1.5rem; font-weight: bold;">$14.2M</div>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h3 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 1rem;">Capability Maturity Assessment</h3>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+                                    <div style="padding: 1rem; background: var(--light); border-radius: 8px;">
+                                        <div style="font-weight: 500;">Digital Services</div>
+                                        <div style="margin-top: 0.5rem;">
+                                            <span class="status-badge status-green">MATURE</span>
+                                        </div>
+                                    </div>
+                                    <div style="padding: 1rem; background: var(--light); border-radius: 8px;">
+                                        <div style="font-weight: 500;">Process Automation</div>
+                                        <div style="margin-top: 0.5rem;">
+                                            <span class="status-badge status-yellow">DEVELOPING</span>
+                                        </div>
+                                    </div>
+                                    <div style="padding: 1rem; background: var(--light); border-radius: 8px;">
+                                        <div style="font-weight: 500;">Cloud Integration</div>
+                                        <div style="margin-top: 0.5rem;">
+                                            <span class="status-badge status-green">MATURE</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                default:
+                    content.innerHTML = `
+                        <div class="section">
+                            <div class="card">
+                                <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">${currentTab.charAt(0).toUpperCase() + currentTab.slice(1)}</h2>
+                                <p style="color: var(--text-secondary);">Content for this section is being developed.</p>
+                            </div>
+                        </div>
+                    `;
+                    break;
+            }
+        }
+
+        // Settings modal
+        function openSettings() {
+            const modal = document.getElementById('modalOverlay');
+            const content = document.getElementById('modalContent');
+            
+            content.innerHTML = `
+                <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem;">System Settings</h2>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <h3 style="font-weight: 500; margin-bottom: 1rem;">Display Options</h3>
+                    <label style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                        <input type="checkbox" checked> Enable animations
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                        <input type="checkbox" checked> Show tooltips
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" ${sidebarCollapsed ? 'checked' : ''}> Start with collapsed sidebar
+                    </label>
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <h3 style="font-weight: 500; margin-bottom: 1rem;">Performance</h3>
+                    <label style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                        <input type="checkbox" checked> Enable lazy loading
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" checked> Cache dashboard data
+                    </label>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button class="button button-secondary" onclick="closeModal()">Cancel</button>
+                    <button class="button button-primary" onclick="saveSettings()">Save Settings</button>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        // Close modal
+        function closeModal(event) {
+            if (!event || event.target === event.currentTarget) {
+                const modal = document.getElementById('modalOverlay');
+                modal.classList.remove('active');
+                modal.setAttribute('aria-hidden', 'true');
+            }
+        }
+
+        // Save settings
+        function saveSettings() {
+            closeModal();
+            showNotification('Settings saved successfully!', 'success');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `card`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 80px;
+                right: 20px;
+                z-index: 9999;
+                min-width: 300px;
+                padding: 1rem;
+                animation: slideIn 0.3s ease-out;
+            `;
+            
+            const bgColor = type === 'success' ? 'var(--success)' : 
+                          type === 'error' ? 'var(--danger)' : 
+                          'var(--primary)';
+            
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <div style="width: 4px; height: 40px; background: ${bgColor}; border-radius: 2px;"></div>
+                    <div>
+                        <strong style="display: block; margin-bottom: 0.25rem;">${type.charAt(0).toUpperCase() + type.slice(1)}</strong>
+                        <span style="color: var(--text-secondary); font-size: 0.875rem;">${message}</span>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set initial theme icon
+            document.getElementById('themeIcon').textContent = theme === 'light' ? '☀️' : '🌙';
+            
+            // Add keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                // Escape to close modals
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+        });
+
+        // Add animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
